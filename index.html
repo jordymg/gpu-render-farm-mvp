@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPU Render Farm - Plataforma de Servicios GPU</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">GPU Render Farm</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Inicio</a>
+                <a href="#services" class="nav-link">Servicios</a>
+                <a href="#pricing" class="nav-link">Precios</a>
+                <a href="#about" class="nav-link">Nosotros</a>
+                <a href="login.html" class="nav-btn">Iniciar Sesión</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Transformá tu hardware de minería en un 
+                        <span class="highlight">negocio rentable</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Plataforma integral de GPU-as-a-Service diseñada para Argentina. 
+                        Renderizado 3D, Gaming en la nube y entrenamiento de IA.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn btn-primary">Empezar Gratis</a>
+                        <a href="#services" class="btn btn-secondary">Ver Servicios</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="gpu-animation">
+                        <div class="gpu-card">
+                            <div class="gpu-fans">
+                                <div class="fan"></div>
+                                <div class="fan"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🎨</div>
+                        <h3>Render Farm</h3>
+                        <p>Renderizado Blender/3D como servicio con integración automática</p>
+                        <div class="service-price">$500 ARS/min</div>
+                        <a href="render.html" class="service-btn">Ver Detalles</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎮</div>
+                        <h3>Cloud Gaming</h3>
+                        <p>Sesiones de gaming remoto con alta calidad y baja latencia</p>
+                        <div class="service-price">$3000 ARS/hora</div>
+                        <a href="gaming.html" class="service-btn">Ver Detalles</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🤖</div>
+                        <h3>AI/ML Training</h3>
+                        <p>Entrenamiento de modelos de machine learning y deep learning</p>
+                        <div class="service-price">$2000 ARS/hora</div>
+                        <a href="ai.html" class="service-btn">Ver Detalles</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Características Principales</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Integración MercadoPago</h4>
+                        <p>Pagos locales seguros y confiables</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <h4>24/7 Procesamiento</h4>
+                        <p>Automatización completa sin intervención</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Precios Transparentes</h4>
+                        <p>Costos en tiempo real por GPU-hora/minuto</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Seguridad Avanzada</h4>
+                        <p>Aislamiento de contenedores y encriptación</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <h2 class="section-title">Calculadora de Precios</h2>
+                <div class="pricing-calculator">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label>Servicio</label>
+                            <select id="serviceSelect">
+                                <option value="render">Render Farm ($500/min)</option>
+                                <option value="gaming">Cloud Gaming ($3000/hora)</option>
+                                <option value="ai">AI Training ($2000/hora)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tiempo</label>
+                            <input type="number" id="timeInput" placeholder="Cantidad" min="1" value="1">
+                        </div>
+                        <div class="pricing-result">
+                            <div class="total-cost">
+                                <span>Costo Total:</span>
+                                <span id="totalCost">$500 ARS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="150">0</div>
+                        <div class="stat-label">GPUs Activas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="2500">0</div>
+                        <div class="stat-label">Proyectos Completados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="99">0</div>
+                        <div class="stat-label">% Uptime</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="35">0</div>
+                        <div class="stat-label">Clientes Activos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>¿Por qué GPU Render Farm?</h2>
+                        <p>
+                            Aprovechamos la infraestructura existente de minería de criptomonedas para crear 
+                            una plataforma robusta de servicios GPU. Con hardware AMD 5700 XT optimizado y 
+                            soporte local argentino.
+                        </p>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <i class="fas fa-server"></i>
+                                <span>Infraestructura Distribuida</span>
+                            </div>
+                            <div class="about-feature">
+                                <i class="fas fa-headset"></i>
+                                <span>Soporte 24/7</span>
+                            </div>
+                            <div class="about-feature">
+                                <i class="fas fa-flag"></i>
+                                <span>100% Argentino</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GPU Render Farm</h4>
+                    <p>Transformando hardware de minería en servicios GPU rentables</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="render.html">Render Farm</a></li>
+                        <li><a href="gaming.html">Cloud Gaming</a></li>
+                        <li><a href="ai.html">AI/ML Training</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <ul>
+                        <li><a href="mailto:support@gpu-renderfarm.ar">Email</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Documentación</a></li>
+                        <li><a href="#">Estado del Servicio</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#">Acerca de</a></li>
+                        <li><a href="#">Términos</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GPU Render Farm. Hecho con ❤️ en Buenos Aires, Argentina.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

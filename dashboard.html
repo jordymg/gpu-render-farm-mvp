@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GPU Render Farm</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🚀</span>
+                    <span class="logo-text">GPU Render Farm</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Resumen</span>
+                </a>
+                <a href="#projects" class="nav-item" data-section="projects">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Mis Proyectos</span>
+                </a>
+                <a href="#render-farm" class="nav-item" data-section="render-farm">
+                    <i class="fas fa-cube"></i>
+                    <span>Render Farm</span>
+                </a>
+                <a href="#cloud-gaming" class="nav-item" data-section="cloud-gaming">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Cloud Gaming</span>
+                </a>
+                <a href="#ai-training" class="nav-item" data-section="ai-training">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Training</span>
+                </a>
+                <a href="#billing" class="nav-item" data-section="billing">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Facturación</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Usuario</div>
+                        <div class="user-plan" id="userPlan">Plan Básico</div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="sectionTitle">Resumen</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Saldo:</span>
+                            <span class="stat-value">$15,750 ARS</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">GPU-horas este mes:</span>
+                            <span class="stat-value">47.3h</span>
+                        </div>
+                    </div>
+                    <button class="add-funds-btn">
+                        <i class="fas fa-plus"></i>
+                        Agregar Fondos
+                    </button>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section class="dashboard-section active" id="overview">
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-icon render-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Renderizado</h3>
+                            <div class="card-stats">
+                                <div class="stat-number">23</div>
+                                <div class="stat-label">Proyectos completados</div>
+                            </div>
+                            <div class="card-progress">
+                                <span>2 en progreso</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon gaming-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Gaming</h3>
+                            <div class="card-stats">
+                                <div class="stat-number">156.5h</div>
+                                <div class="stat-label">Tiempo total jugado</div>
+                            </div>
+                            <div class="card-progress">
+                                <span>Última sesión: hace 2 días</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon ai-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>AI Training</h3>
+                            <div class="card-stats">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Modelos entrenados</div>
+                            </div>
+                            <div class="card-progress">
+                                <span>1 entrenando</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon billing-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Este Mes</h3>
+                            <div class="card-stats">
+                                <div class="stat-number">$8,450</div>
+                                <div class="stat-label">Gastado en servicios</div>
+                            </div>
+                            <div class="card-progress">
+                                <span>-15% vs mes anterior</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-section">
+                    <h2>Actividad Reciente</h2>
+                    <div class="activity-feed">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Renderizado completado</div>
+                                <div class="activity-description">proyecto_arquitectura_v3.blend - 4K, 120 frames</div>
+                                <div class="activity-time">hace 23 minutos</div>
+                            </div>
+                            <div class="activity-cost">-$2,400 ARS</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Sesión de gaming iniciada</div>
+                                <div class="activity-description">Cyberpunk 2077 - GPU Rig #15</div>
+                                <div class="activity-time">hace 2 horas</div>
+                            </div>
+                            <div class="activity-cost">-$1,500 ARS</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Entrenamiento IA en progreso</div>
+                                <div class="activity-description">Modelo CNN - 67% completado</div>
+                                <div class="activity-time">hace 4 horas</div>
+                            </div>
+                            <div class="activity-cost">-$3,200 ARS</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Fondos agregados</div>
+                                <div class="activity-description">Recarga via MercadoPago</div>
+                                <div class="activity-time">ayer</div>
+                            </div>
+                            <div class="activity-cost">+$20,000 ARS</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="dashboard-section" id="projects">
+                <div class="section-header">
+                    <h2>Mis Proyectos</h2>
+                    <button class="btn btn-primary" id="newProjectBtn">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Proyecto
+                    </button>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-thumbnail">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect fill='%23f8fafc' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' font-family='Inter' font-size='14' fill='%236b7280'%3ERender Preview%3C/text%3E%3C/svg%3E" alt="Proyecto">
+                        </div>
+                        <div class="project-info">
+                            <h3>Casa Moderna V2</h3>
+                            <p>Renderizado arquitectónico exterior</p>
+                            <div class="project-meta">
+                                <span class="project-status completed">Completado</span>
+                                <span class="project-date">15 Feb 2024</span>
+                            </div>
+                            <div class="project-stats">
+                                <span>4K • 60 frames • $3,200 ARS</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-thumbnail processing">
+                            <div class="processing-overlay">
+                                <div class="progress-ring">
+                                    <svg class="progress-svg" width="60" height="60">
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#e5e7eb" stroke-width="4"/>
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#6366f1" stroke-width="4" stroke-dasharray="157" stroke-dashoffset="47" transform="rotate(-90 30 30)"/>
+                                    </svg>
+                                    <span class="progress-text">70%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Animación Personaje</h3>
+                            <p>Secuencia de caminar, 200 frames</p>
+                            <div class="project-meta">
+                                <span class="project-status processing">Procesando</span>
+                                <span class="project-date">Hoy</span>
+                            </div>
+                            <div class="project-stats">
+                                <span>1080p • 200 frames • $5,800 ARS</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn"><i class="fas fa-pause"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-thumbnail">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect fill='%23fef3c7' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' font-family='Inter' font-size='14' fill='%23d97706'%3EProduct Render%3C/text%3E%3C/svg%3E" alt="Proyecto">
+                        </div>
+                        <div class="project-info">
+                            <h3>Producto Tech</h3>
+                            <p>Render de producto para e-commerce</p>
+                            <div class="project-meta">
+                                <span class="project-status completed">Completado</span>
+                                <span class="project-date">12 Feb 2024</span>
+                            </div>
+                            <div class="project-stats">
+                                <span>4K • 24 frames • $1,800 ARS</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Render Farm Section -->
+            <section class="dashboard-section" id="render-farm">
+                <div class="section-header">
+                    <h2>Render Farm</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="templatesBtn">
+                            <i class="fas fa-layer-group"></i>
+                            Templates
+                        </button>
+                        <button class="btn btn-primary" id="uploadRenderBtn">
+                            <i class="fas fa-upload"></i>
+                            Subir Proyecto
+                        </button>
+                    </div>
+                </div>
+
+                <div class="render-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">47</div>
+                            <div class="stat-label">GPUs Disponibles</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">~3.2</div>
+                            <div class="stat-label">Min Tiempo Promedio</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-queue"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Trabajos en Cola</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-render">
+                    <h3>Render Rápido</h3>
+                    <div class="quick-upload-area" id="quickUploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>Arrastra tu archivo .blend aquí para render inmediato</p>
+                        <button class="btn btn-outline">Seleccionar Archivo</button>
+                        <input type="file" accept=".blend,.obj,.fbx" hidden id="quickFileInput">
+                    </div>
+                </div>
+            </section>
+
+            <!-- More sections would be added here... -->
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
